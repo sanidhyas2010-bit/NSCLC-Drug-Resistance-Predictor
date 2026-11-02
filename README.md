@@ -111,3 +111,13 @@ Preranked GSEA performed on the gene ranking derived from the histology-adjusted
 The continuous-AUC analysis identified a baseline transcriptomic association between calcium-dependent cell-cell adhesion gene sets and Sangivamycin response in NSCLC cell lines. This pathway remained significantly enriched after adjustment for broad histological classification (NES = 2.24, pathway FDR q = 0.003), with leading-edge drivers including multiple cadherins and the desmosomal gene DSG1. The epidermis-development pathway showed weaker enrichment after adjustment (NES = 2.07, pathway FDR q = 0.094), suggesting that its initial association may be partly attributable to histological differences.
 
 These findings identify candidate baseline expression signatures associated with Sangivamycin AUC. They do not establish causation or demonstrate a specific cellular resistance mechanism. Further validation in independent datasets and, where feasible, experimental systems is needed to determine their reproducibility and biological significance such as a hands on wet lab.
+
+
+## Phase 4: Data Availability Audit & Future Directions
+
+To evaluate the robustness and reproducibility of the cell-adhesion transcriptomic signature, an independent external validation was attempted using the Genomics of Drug Sensitivity in Cancer (GDSC2) dataset. 
+
+**Data Availability Result:** A programmatic audit of the GDSC2 fitted dose-response matrix (`check_drug.py`) confirmed that Sangivamycin is not currently included in the GDSC screening library. Because Sangivamycin is an experimental nucleoside analog primarily screened in the Broad Institute's PRISM repurposing initiative, independent computational cross-validation is currently bottlenecked by a lack of external pharmacological data for this specific compound.
+
+**Future Experimental Validation:**
+Because external computational validation is not possible with currently available public datasets, verifying this baseline transcriptomic signature requires transitioning to in vitro models. Future work should focus on functional genomic testing—specifically utilizing CRISPR-Cas9 or RNA interference (RNAi) to knock down leading-edge drivers (such as `DSG1` or specific atypical cadherins) in tolerant NSCLC cell lines. If disrupting these adhesion programs restores Sangivamycin sensitivity, it would confirm a causal, mechanistic link between the transcriptomic signature identified in Phase 3 and the physical drug response.
